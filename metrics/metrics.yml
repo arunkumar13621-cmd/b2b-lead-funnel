@@ -1,0 +1,66 @@
+# Metric dictionary. One entry per reported measure; tests check every entry is complete.
+metrics:
+  - id: leads
+    name: Leads
+    definition: Businesses that submitted a landing page contact form asking to sell on the marketplace (marketing qualified leads).
+    population: Leads with first contact from 2018-01-01 to 2018-05-31 (the scored cohort).
+    unit: count
+    source_table: int_lead_outcomes
+    how_to_read: Volume only. A source can bring many leads and few sellers.
+    watch_out_for: The lead file is a random sample, so counts describe the sample, not total volume.
+
+  - id: signed_rate_90d
+    name: Share of leads signed within 90 days
+    definition: Cohort leads whose deal was won within 90 days of first contact, divided by cohort leads.
+    population: Cohort leads.
+    unit: percent
+    window: 90 days from the first contact date
+    source_table: mart_channel
+    how_to_read: The main lead quality measure. Compare sources only with their 95% intervals.
+    watch_out_for: A deal logged before the first contact date counts as day 0 (check D08). Leads before 2018 are not scored because the deals file starts on 2017-12-05 (check D07).
+
+  - id: sold_rate_90d
+    name: Share of signed sellers with a sale within 90 days
+    definition: Signed cohort sellers with at least one order that was not canceled or unavailable within 90 days of signing, divided by signed cohort sellers whose 90-day window ends by the last complete order day.
+    population: Cohort leads signed within 90 days and signed by 2018-05-25.
+    unit: percent
+    window: 90 days from the signing timestamp
+    source_table: deal_activation
+    how_to_read: Whether a source brings sellers who start selling, not just sellers who sign.
+    watch_out_for: Only 380 of 842 signed sellers appear in the order file at all, so this is a lower bound. Use it to compare sources, not as an absolute rate.
+
+  - id: active_per_1000
+    name: Active sellers per 1,000 leads
+    definition: 1,000 x signed_rate_90d x sold_rate_90d.
+    population: Cohort leads, by source.
+    unit: sellers per 1,000 leads
+    source_table: mart_channel
+    how_to_read: The headline yield of a source. Divide cost per 1,000 leads by it to get cost per active seller once spend data exists.
+    watch_out_for: The interval comes from a parametric bootstrap (4,000 draws). The two shares are measured on overlapping groups.
+
+  - id: median_days_to_sign
+    name: Median days to sign
+    definition: Median days from first contact to the signed deal, for cohort leads that signed within 90 days.
+    population: Cohort leads signed within 90 days.
+    unit: days
+    source_table: int_lead_outcomes
+    how_to_read: Sales cycle speed. A rising median with a steady signed share means slower, not worse, sales.
+    watch_out_for: First contact is a date without a time, so values are accurate to within one day.
+
+  - id: page_signed_rate_adjusted
+    name: Landing page share signed within 90 days, adjusted
+    definition: Posterior mean of a beta-binomial model fitted across all cohort landing pages, with a 90% interval.
+    population: Landing pages with 30 or more cohort leads.
+    unit: percent
+    source_table: mart_landing_pages
+    how_to_read: A page is "clearly above" or "clearly below" only when its whole 90% interval sits on one side of the cohort rate.
+    watch_out_for: Pages get different traffic. Compare pages within the same source, or test them, before calling a design better.
+
+  - id: unknown_source_share
+    name: Share of leads with no recorded source
+    definition: Cohort leads with source "unknown" or empty, divided by cohort leads.
+    population: Cohort leads.
+    unit: percent
+    source_table: int_lead_outcomes
+    how_to_read: A tracking health measure. Above 5% means source reports undercount at least one source.
+    watch_out_for: Unknown-source leads convert well here because most of them landed on the two strongest pages.

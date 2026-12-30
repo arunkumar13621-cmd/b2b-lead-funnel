@@ -1,0 +1,9 @@
+channel,leads_biggest_pages,signed_biggest_pages,rate_biggest_pages,leads_other_pages,signed_other_pages,rate_other_pages
+Direct traffic,105,20,0.190476,275,29,0.105455
+Display and other,21,3,0.142857,209,9,0.0430622
+Email,11,2,0.181818,336,10,0.0297619
+Organic search,516,112,0.217054,1220,101,0.0827869
+Paid search,176,26,0.147727,1006,121,0.120278
+Referral,51,10,0.196078,160,11,0.06875
+Social,33,2,0.0606061,1018,53,0.0520629
+Unknown source,564,126,0.223404,297,43,0.144781

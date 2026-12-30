@@ -1,0 +1,21 @@
+id,title,severity,status,observed,note
+D01,Lead file has the expected number of rows,error,pass,"8,000 rows (expected 8,000)",
+D02,Lead IDs are unique 32-character hex keys,error,pass,"8,000 unique, 0 malformed",
+D03,Every first contact date parses and sits between Jun 2017 and May 2018,error,pass,0 unparsed; range 2017-06-14 to 2018-05-31,
+D04,Every lead has a well-formed landing page ID,error,pass,0 malformed; 495 distinct pages,
+D05,Every lead source maps to a reporting channel,error,pass,0 unmapped,
+D06,Lead source is captured for at least 95% of leads,warning,warn,"1,099 'unknown' + 60 empty = 14.5% of all leads; 14.4% of 2018 cohort leads",Reported together as 'Unknown source'; see the tracking gap in the measurement plan.
+D07,Deals file covers the whole lead period,warning,warn,first win 2017-12-05 (3 wins that month); first lead 2017-06-14,"Leads before 2018-01-01 (2,002) cannot be scored fairly, so the cohort is Jan to May 2018."
+D08,No deal is won before the lead's first contact,warning,warn,"1 deal(s), earliest -1.18 days",Counted as signed on day 0.
+D09,"Deals file: expected rows, one deal per lead and per seller, dates parse",error,pass,842 rows; 842 leads; 842 sellers; 0 unparsed dates,
+D10,Every deal links to a lead,error,pass,0 orphan deals,
+D11,Seller profile fields are filled in,warning,warn,lead_behaviour_profile: 21% empty; has_company: 93% empty; average_stock: 92% empty; declared_monthly_revenue = 0: 95% empty,Profile fields are not used in any metric.
+D12,"Orders file: expected rows, unique IDs, timestamps parse",error,pass,"99,441 rows; 99,441 unique; 0 unparsed",
+D13,Order statuses come from the known list,error,pass,"8 statuses; unexpected: none; 1,234 canceled or unavailable orders are not counted as sales",
+D14,"Order items: expected rows, unique keys, linked orders, positive prices",error,pass,"112,650 rows; 112,650 unique keys; 0 orphans; 0 bad prices",
+D15,Order file end date,info,info,complete through 2018-08-23; 391 orders after it (file ends 2018-10-17 17:30:18),A seller's 90-day sales window is scored only if it ends by this date.
+D16,Signed sellers can be found in the order file,warning,warn,380 of 842 signed sellers have any order,"No order found is not proof of no sales, so activation is a lower bound best used to compare channels."
+D17,No signed seller sold before signing,error,pass,0 sellers,
+D18,"Sellers file: unique IDs, and every selling seller is listed",error,pass,"3,095 rows; 3,095 unique; 0 sellers missing",
+D19,Every cohort lead has a complete sign window,error,pass,"5,998 cohort leads; 0 with an incomplete window",
+D20,Signed cohort sellers with a complete 90-day sales window,info,info,612 of 678 can be scored,The rest signed too close to the end of the order file.
